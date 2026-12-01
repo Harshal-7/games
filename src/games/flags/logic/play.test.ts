@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { seeded } from "@/party/logic/random";
 
 import { country, countriesIn } from "./countries";
+import { lookalikesOf } from "./lookalikes";
 import { DEFAULT_OPTIONS, changeOptions, parseOptions } from "./options";
 import {
   REVEAL_MS,
@@ -15,6 +16,7 @@ import {
   newRound,
   parseBest,
   parseRound,
+  pool,
   reduceRound,
   resultOf,
   score,
@@ -237,15 +239,27 @@ describe("parseRound", () => {
   });
 });
 
+describe("the Tricky set", () => {
+  it("draws only flags that have a lookalike", () => {
+    const tricky = new Set(pool("tricky"));
+    expect(tricky.size).toBeGreaterThanOrEqual(ROUND_FLAGS);
+    for (const code of tricky) expect(lookalikesOf(code).length).toBeGreaterThan(0);
+    for (const code of drawFlags("tricky", seeded(3))) expect(tricky.has(code)).toBe(true);
+    expect(tricky.has("np")).toBe(false);
+  });
+});
+
 describe("options", () => {
   it("default to Easy, 8 seconds, typing, sound on", () => {
-    expect(DEFAULT_OPTIONS).toEqual({ set: "easy", seconds: 8, learnSet: "easy", flip: false, sound: true });
+    expect(DEFAULT_OPTIONS).toEqual({ set: "easy", seconds: 8, learnSet: "easy", answer: "type", way: "mixed", sound: true });
   });
 
   it("read back, mending bad values", () => {
-    const options = { set: "all", seconds: 5, learnSet: "hard", flip: true, sound: false };
+    const options = { set: "tricky", seconds: 5, learnSet: "hard", answer: "choose", way: "name", sound: false };
     expect(parseOptions(JSON.stringify(options))).toEqual(options);
-    expect(parseOptions(JSON.stringify({ set: "x", seconds: 7, flip: "yes" }))).toEqual(DEFAULT_OPTIONS);
+    expect(parseOptions(JSON.stringify({ set: "x", seconds: 7, answer: "guess", way: 2 }))).toEqual(DEFAULT_OPTIONS);
+    // Before Choose, Learn had a Flip switch.
+    expect(parseOptions(JSON.stringify({ flip: true }))?.answer).toBe("flip");
     expect(parseOptions(null)).toBeNull();
     expect(parseOptions("{")).toBeNull();
   });

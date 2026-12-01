@@ -1,6 +1,7 @@
 import type { Rng } from "@/party/logic/random";
 
 import { COUNTRIES, TIERS, countriesIn, isCountryCode, type CountryCode, type Tier } from "./countries";
+import { LOOKALIKES } from "./lookalikes";
 import { judge } from "./match";
 
 /**
@@ -11,9 +12,13 @@ import { judge } from "./match";
  * games:flags:best:v1.
  */
 
-export type PlaySet = Tier | "all";
+/** A tier, every place, or Tricky: only flags that have a lookalike. */
+export type PlaySet = Tier | "all" | "tricky";
 
-export const PLAY_SETS: readonly PlaySet[] = [...TIERS, "all"];
+export const PLAY_SETS: readonly PlaySet[] = [...TIERS, "all", "tricky"];
+
+/** Every flag in a lookalike group, most famous first. */
+const TRICKY = new Set<CountryCode>(LOOKALIKES.flat());
 
 export type Seconds = 5 | 8 | 12;
 
@@ -72,6 +77,7 @@ export type Round = {
 
 /** The places a set draws from. */
 export function pool(set: PlaySet): readonly CountryCode[] {
+  if (set === "tricky") return COUNTRIES.filter((c) => TRICKY.has(c.code)).map((c) => c.code);
   return (set === "all" ? COUNTRIES : countriesIn(set)).map((c) => c.code);
 }
 
