@@ -13,6 +13,7 @@ export const GAME_NAMES = {
   "no-lift": "No Lift",
   "finger-picker": "Finger picker",
   "marble-solitaire": "Marble solitaire",
+  flags: "Flags",
 } as const;
 
 export type GameSlug = keyof typeof GAME_NAMES;
