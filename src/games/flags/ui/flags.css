@@ -60,6 +60,23 @@
 .fl-field-label {
   margin-bottom: 6px;
 }
+/* Five sets, or three long labels: tighter buttons so they fit a phone. */
+.fl-seg-five button,
+.fl-seg-ways button {
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 14px;
+}
+.fl-seg-ways button {
+  line-height: 1.15;
+  white-space: normal;
+}
+.fl-seg-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
 .fl-best {
   display: flex;
   align-items: center;
@@ -367,6 +384,146 @@
   box-shadow: 0 0 0 1.5px var(--ink);
 }
 
+/* ---------- Tips ---------- */
+
+/* What only this flag has: small text with a bulb, after an answer (or on Hint). */
+.fl-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.fl-tip svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--game);
+}
+/* On cream, sky blue is too light for a 3:1 icon: its deep shade instead. */
+.fl-tip.is-in-card svg {
+  color: var(--game-deep);
+}
+
+/* ---------- Choose: four countries, or four flags ---------- */
+
+/* Choose's "Which flag is Germany?" sits where the flag would. */
+.fl-ask {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.fl-ask-label {
+  color: var(--muted);
+  font-family: var(--num);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fl-ask-name {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.fl-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.fl-options.is-flags {
+  gap: 14px;
+}
+.fl-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 58px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+.fl-option:disabled {
+  cursor: default;
+}
+.fl-option:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.fl-option[data-state="right"] {
+  background: var(--game);
+  color: var(--on-game);
+}
+.fl-option[data-state="wrong"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--red) 45%, transparent);
+}
+.fl-option-x {
+  color: var(--red);
+}
+.fl-option[data-state="dim"] {
+  box-shadow: none;
+  opacity: 0.55;
+}
+/* Four flags: the flag fills the button, its name shows once answered. */
+.is-flags .fl-option {
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.fl-option-flag {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  box-sizing: border-box;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
+  object-fit: cover;
+}
+.is-flags .fl-option[data-state="right"] {
+  background: none;
+  color: var(--fg);
+}
+.is-flags .fl-option[data-state="right"] .fl-option-flag {
+  box-shadow: 0 0 0 4px var(--game), 4px 4px 0 4px var(--ink);
+}
+.is-flags .fl-option[data-state="wrong"] {
+  box-shadow: none;
+}
+.is-flags .fl-option[data-state="wrong"] .fl-option-flag {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--red) 55%, transparent);
+}
+.fl-option-name {
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 700;
+}
+.fl-next {
+  display: grid;
+  gap: 8px;
+}
+
 /* ---------- The answer field ---------- */
 
 .fl-answer {
@@ -593,6 +750,14 @@
   align-items: center;
   gap: 12px;
   min-height: 50px;
+  padding: 8px 0;
+}
+.fl-missed-text {
+  display: grid;
+  gap: 2px;
+}
+.fl-missed .fl-tip {
+  font-size: 13px;
 }
 .fl-missed li + li {
   border-top: 1px solid var(--line);
