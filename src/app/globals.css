@@ -74,6 +74,11 @@
   --lime-deep: #a2c22c;
   --lime-ink: #4d6b00;
   --lime-soft: #eaf3c6;
+  /* Flags is sky blue: never small text (2.3:1 on cream). Text on it is ink; sky-family
+     text on cream uses --sky-deep (5.9:1). */
+  --sky: #5bb0ea;
+  --sky-deep: #1d5f8f;
+  --sky-soft: #d9ecf9;
 
   --radius: 16px;
   --radius-sm: 12px;
@@ -101,6 +106,7 @@ html[data-tone="light"] {
   --violet-soft: #e8dff4;
   --coral-soft: #fbe3dc;
   --lime-soft: #eef6d0;
+  --sky-soft: #e1f0fb;
 
   color-scheme: light;
 }
@@ -174,6 +180,19 @@ html[data-tone="light"] {
   --on-page: #eef0e6;
   --on-page-muted: #c2c9c3;
   --page-line: rgb(238 240 230 / 0.3);
+  --track: rgb(0 0 0 / 0.3);
+}
+/* Deep ocean blue with faint map lines and a pale glow at the top, for Flags. */
+[data-table="atlas"] {
+  --page: #1a3d55;
+  --page-texture:
+    radial-gradient(ellipse 90% 420px at 50% 0, rgb(120 190 235 / 0.16), transparent) 0 0 / 100% 840px no-repeat,
+    repeating-linear-gradient(0deg, rgb(238 242 236 / 0.055) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgb(238 242 236 / 0.055) 0 1px, transparent 1px 64px);
+  --page-deep: #132f42;
+  --on-page: #eef2ec;
+  --on-page-muted: #c3cfd3;
+  --page-line: rgb(238 242 236 / 0.2);
   --track: rgb(0 0 0 / 0.3);
 }
 /* Paper and ink, for bright rooms. */
@@ -346,6 +365,14 @@ html[data-tone="light"] {
   --game-soft: var(--lime-soft);
   --on-game: var(--ink);
   --pick: var(--lime);
+  --on-pick: var(--ink);
+}
+[data-game="flags"] {
+  --game: var(--sky);
+  --game-deep: var(--sky-deep);
+  --game-soft: var(--sky-soft);
+  --on-game: var(--ink);
+  --pick: var(--sky);
   --on-pick: var(--ink);
 }
 /* The Finger picker is a site-wide tool: the site's cream and ink. Its fingers wear the

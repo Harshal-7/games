@@ -93,6 +93,9 @@
 [data-game="make-24"] .game-card h2 {
   color: var(--lime-ink);
 }
+[data-game="flags"] .game-card h2 {
+  color: var(--sky-deep);
+}
 .game-card p {
   margin: 6px 0 0;
   color: var(--muted);
@@ -165,6 +168,16 @@
   gap: 5px;
   background: var(--game);
   color: var(--on-game);
+}
+[data-game="flags"] .game-chip {
+  background: var(--sky-soft);
+  color: var(--sky-deep);
+}
+/* Flags' count of flags learned: a sky chip. */
+[data-game="flags"] .game-chip.is-learned {
+  gap: 5px;
+  background: var(--sky);
+  color: var(--ink);
 }
 .game-chip.is-best {
   padding-left: 5px;

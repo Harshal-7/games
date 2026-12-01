@@ -14,6 +14,8 @@ import { cue } from "@/games/knights-tour/ui/feedback";
 import { PIECES } from "@/games/knights-tour/ui/knight-piece";
 import { flick } from "@/games/make-24/ui/sounds";
 import { setOptions as setMake24Options, useOptions as useMake24Options } from "@/games/make-24/ui/stores";
+import { setOptions as setFlagsOptions, useOptions as useFlagsOptions } from "@/games/flags/ui/options-store";
+import { ding } from "@/games/flags/ui/sounds";
 import { clack } from "@/games/marble-solitaire/ui/sounds";
 import { setOptions as setMarbleOptions, useOptions as useMarbleOptions } from "@/games/marble-solitaire/ui/stores";
 import type { GameSlug } from "@/games/slugs";
@@ -59,6 +61,7 @@ const GAME_SECTIONS: Record<GameSlug, () => ReactNode> = {
   "marble-solitaire": MarbleSolitaireSection,
   "crack-the-code": CrackTheCodeSection,
   "make-24": Make24Section,
+  flags: FlagsSection,
 };
 
 /**
@@ -470,5 +473,26 @@ function SwitchRow({ label, detail, on, onToggle }: { label: string; detail: str
         <span />
       </button>
     </div>
+  );
+}
+
+function FlagsSection() {
+  const { sound } = useFlagsOptions();
+  const id = useId();
+  function toggle() {
+    setFlagsOptions({ sound: !sound });
+    if (!sound) ding();
+  }
+  return (
+    <section className="card section settings-game" data-game="flags" aria-labelledby={id}>
+      <h2 className="tape is-game" id={id}>
+        Flags
+      </h2>
+      <Field label="Options" group>
+        <div className="switches">
+          <SwitchRow label="Sound" detail="A ding when you're right, a low note when you're not" on={sound} onToggle={toggle} />
+        </div>
+      </Field>
+    </section>
   );
 }

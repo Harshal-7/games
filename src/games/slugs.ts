@@ -15,6 +15,7 @@ export const GAME_NAMES = {
   "marble-solitaire": "Marble solitaire",
   "crack-the-code": "Crack the code",
   "make-24": "Make 24",
+  flags: "Flags",
 } as const;
 
 export type GameSlug = keyof typeof GAME_NAMES;

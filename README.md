@@ -16,6 +16,7 @@ lives in its own folder and has its own page, and the home page lists them all.
 | Marble solitaire | `/marble-solitaire` | Jump marbles over each other until one is left, on the triangle, the English cross or the European board. |
 | Crack the code | `/crack-the-code` | Guess the secret code from right-place, wrong-place clues. A daily code, the same for everyone, and endless Practice. |
 | Make 24 | `/make-24` | Use four numbers and + − × ÷ to make 24. Five daily hands, the same for everyone, and endless Practice. |
+| Flags | `/flags` | See a flag, name the country: 20 flags against the clock, or flashcards that teach a set until you know it. |
 
 ## Run it
 
@@ -77,6 +78,11 @@ src/
     make-24/
       logic/              exact fractions, the solver and difficulty, dealing, the game, with tests
       ui/                 Daily or Practice, the cards and signs, a hand made, the day's result
+    flags/
+      flags/              the flag pictures (flag-icons, MIT), copied by scripts/copy-flags.mjs
+      logic/              the 207 places in three sets, answer matching, Learn's boxes, Play's
+                          rounds, with tests
+      ui/                 start, Play and Learn screens, the answer field, the Home card art
 ```
 
 ### Shared parts for party games
@@ -154,7 +160,7 @@ From 860px wide every page sits in one frame (`.page` in `globals.css`): 1184px 
 with 48px either side, so the top bar and the content of every page line up. Party setups
 use the shared layout above, play screens a centred 520px stage, Home has its cards two by
 two under a big "Games.", and the single-player games (Knight's Tour, No Lift, Marble
-solitaire, Crack the code, Make 24) have the board (up to 600px, never taller than the window) on the left with
+solitaire, Crack the code, Make 24, Flags) have the board (up to 600px, never taller than the window) on the left with
 everything else beside it.
 
 ## The look
@@ -167,7 +173,8 @@ titles, DM Sans for reading and DM Mono for numbers.
 
 - **Tables.** The page is a table colour, and each game sits on its own: Felt (Knight's
   Tour, Marble solitaire, Home and Settings), Midnight (Mafia, a starry sky), Night drive
-  (Highway Bingo, a road at dusk), Stage (Ulta, velvet curtains under a spotlight),
+  (Highway Bingo, a road at dusk), Stage (Ulta, velvet curtains under a spotlight), Atlas
+  (Flags, deep ocean blue with faint map lines),
   Lamplight (Imposter, cream with a soft red-wine wash from the top), Sunrise (Patakha
   and No Lift, cream with an orange glow from the bottom) and Chalkboard (Make 24, dark
   slate with soft chalk dust), plus Daylight, paper and ink. Crack the code sits on Midnight.
@@ -293,6 +300,44 @@ plays with none.
   `data-kt-board="wood"`), cut to each board's shape (`logic/drawing.ts`). Tap a marble or
   drag it; the hop is a copy of the marble flying over while the jumped one pops off, and
   under reduced motion marbles just appear and go.
+
+## Flags notes
+
+- **Places** (`logic/countries.ts`): 207, the 193 UN members, Vatican City, Palestine, Kosovo
+  and Taiwan, plus England, Scotland, Wales, Hong Kong, Macau, Puerto Rico, Greenland, the
+  Faroe Islands, Bermuda and Gibraltar. Never alphabetical: three hand-ordered sets (Easy,
+  Medium, Hard), most famous first as seen from India, so cricket nations and the Gulf come
+  early. Each place has its other accepted names (USA, Holland, Burma, Ivory Coast…). Chad
+  and Romania, and Indonesia and Monaco, are the same picture at 4:3, so either name counts.
+- **Matching** (`logic/match.ts`): accents, case and punctuation don't matter, and "St." is
+  "Saint". A typo counts if it's close enough for the name's length (none up to 3 letters,
+  1 for 4–5, 2 for 6–9, 3 from 10), but never when the guess is another place's name or as
+  close to another place (Niger and Nigeria, Austria and Australia, the Guineas). A tie says
+  "So close, check the spelling". An exact name counts as you type it; a typo on Go, shown
+  corrected ("you typed Phillipines").
+- **Play** (`logic/play.ts`): 20 different flags from a set (or All), 5, 8 or 12 seconds
+  each, every timer a deadline. A wrong guess shakes the field and you keep trying; Skip or
+  time up shows the answer for 1.5 s. Best per set: most right, then fastest. The round in
+  progress is `games:flags:run:v1`, bests `…:best:v1`.
+- **Learn** (`logic/learn.ts`): Leitner boxes per set. A right answer moves a flag up a box
+  and it comes back after more cards (3, 8, 20, 50); a miss sends it to box 0, back in 3
+  cards. Learned at box 4. New flags come in in the set's order, at most 6 being learned at
+  once; once a set is learned it keeps going as a review. Typed by default, or Flip and
+  "Knew it" / "Missed it". A wrong country shows both flags side by side. Saved as
+  `games:flags:learn:v1`; Play and Learn don't affect each other.
+- **Phones**: the answer field never leaves the page between flags, so the keyboard stays up,
+  and the tap that starts a round focuses a stand-in field so the keyboard opens at once
+  (`ui/keyboard.ts`). The flag sizes itself from the visible height (`visualViewport`), and
+  the title makes way when the keyboard is up, so the flag, the clock and the field fit
+  above it.
+- **Flag pictures**: from [flag-icons](https://github.com/lipis/flag-icons) by Panayiotis
+  Lipiridis (MIT licence, kept in `src/games/flags/flags/LICENSE`; the flag designs
+  themselves are public domain). `node scripts/copy-flags.mjs` copies the 4:3 SVGs for the
+  places in `countries.ts` and writes `flags/index.ts`. They're imported as build files
+  (hashed, under `/_next/static/media/`) and the page hands their URLs down, so they're in
+  the HTML and the offline worker saves them all (about 1.35 MB, 350–400 KB compressed). A
+  screen loads only the flag on show and the next one.
+- **Look**: sky blue on Atlas. The flag is a sticker: an ink border with an offset shadow.
 
 ## Knight's Tour notes
 
