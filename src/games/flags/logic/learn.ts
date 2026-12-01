@@ -44,6 +44,8 @@ export const GAPS: readonly number[] = [3, 3, 8, 20, 50, 50];
 export type LearnAction =
   /** A card answered: typed and judged, or flipped and marked "Knew it" / "Missed it". */
   | { type: "answer"; tier: Tier; code: CountryCode; right: boolean }
+  /** "I know it": a flag you'll never forget counts as learned at once, no repeats. */
+  | { type: "know"; tier: Tier; code: CountryCode }
   /** Start a set over. */
   | { type: "reset"; tier: Tier };
 
@@ -52,6 +54,14 @@ export function reduceLearn(learn: Learn, action: LearnAction): Learn {
   switch (action.type) {
     case "reset":
       return set.shown === 0 ? learn : { ...learn, [action.tier]: NO_SET };
+    case "know": {
+      if (!countriesIn(action.tier).some((c) => c.code === action.code)) return learn;
+      const before = set.cards[action.code]?.box ?? 0;
+      if (before >= LEARNED_BOX) return learn;
+      const shown = set.shown + 1;
+      const cards = { ...set.cards, [action.code]: { box: LEARNED_BOX, due: shown + GAPS[LEARNED_BOX] } };
+      return { ...learn, [action.tier]: { shown, cards, last: action.code } };
+    }
     case "answer": {
       if (!countriesIn(action.tier).some((c) => c.code === action.code)) return learn;
       const before = set.cards[action.code]?.box ?? 0;

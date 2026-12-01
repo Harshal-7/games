@@ -334,11 +334,23 @@
 .fl-boxes {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
   margin: 0;
   color: var(--muted);
   font-size: 13.5px;
+}
+.fl-boxes-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* "I know it": a small pill at the end of the row. */
+.btn.fl-know {
+  flex: none;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 .fl-boxes-dots {
   display: inline-flex;

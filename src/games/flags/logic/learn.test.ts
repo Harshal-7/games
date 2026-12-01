@@ -40,6 +40,30 @@ describe("Learn", () => {
     expect(learningCount(learn, "easy")).toBeLessThanOrEqual(MAX_LEARNING);
   });
 
+  it("learns a flag at once with I know it, and only brings it back as a review", () => {
+    let learn = reduceLearn(NO_LEARN, { type: "know", tier: "easy", code: "in" });
+    expect(isLearned(learn, "easy", "in")).toBe(true);
+    expect(learnedCount(learn, "easy")).toBe(1);
+    expect(learningCount(learn, "easy")).toBe(0);
+    // The next cards are new flags, never India again soon.
+    const after: CountryCode[] = [];
+    for (let i = 0; i < 20; i++) {
+      const step = answer(learn, "easy", true);
+      after.push(step.code);
+      learn = step.learn;
+    }
+    expect(after).not.toContain("in");
+    // Already learned: nothing changes. Not in the set: nothing changes.
+    expect(reduceLearn(learn, { type: "know", tier: "easy", code: "in" })).toBe(learn);
+    expect(reduceLearn(learn, { type: "know", tier: "hard", code: "in" })).toBe(learn);
+  });
+
+  it("finishes a set learned entirely with I know it", () => {
+    let learn = NO_LEARN;
+    for (const code of easy) learn = reduceLearn(learn, { type: "know", tier: "easy", code });
+    expect(isDone(learn, "easy")).toBe(true);
+  });
+
   it("brings a miss back 3 cards later", () => {
     let learn = reduceLearn(NO_LEARN, { type: "answer", tier: "easy", code: "in", right: false });
     const after: CountryCode[] = [];

@@ -68,6 +68,15 @@ export function LearnScreen({ tier, flip, sound }: { tier: Tier; flip: boolean; 
     if (!right) input.current?.blur();
   }
 
+  /** "I know it": learned at once, straight on to the next card. */
+  function know() {
+    actLearn({ type: "know", tier, code });
+    setClose(false);
+    setFlipped(false);
+    if (sound) ding();
+    input.current?.focus({ preventScroll: true });
+  }
+
   function guess(text: string) {
     const verdict = judge(text, code);
     if (verdict.kind === "empty") return;
@@ -155,7 +164,7 @@ export function LearnScreen({ tier, flip, sound }: { tier: Tier; flip: boolean; 
             </section>
           ) : (
             <>
-              <Boxes box={box} />
+              <Boxes box={box} onKnow={know} />
               <p className="fl-hint">Say the country in your head, then flip.</p>
               <button type="button" className="btn btn-primary btn-big" onClick={() => setFlipped(true)}>
                 Flip
@@ -164,7 +173,7 @@ export function LearnScreen({ tier, flip, sound }: { tier: Tier; flip: boolean; 
           )
         ) : (
           <>
-            {result ? null : <Boxes box={box} />}
+            {result ? null : <Boxes box={box} onKnow={know} />}
             <p className="fl-note" role="status">
               {result?.right ? (
                 <>
@@ -204,16 +213,16 @@ export function LearnScreen({ tier, flip, sound }: { tier: Tier; flip: boolean; 
   );
 }
 
-/** This flag's boxes: four dots to learned. */
-function Boxes({ box }: { box: number | undefined }) {
+/** This flag's boxes: four dots to learned, and I know it for a flag you'll never forget. */
+function Boxes({ box, onKnow }: { box: number | undefined; onKnow: () => void }) {
   const text =
     box === undefined
       ? "A new flag"
       : box >= LEARNED_BOX
         ? "Learned"
         : box === 0
-          ? "Missed last time · 4 right in a row to learn it"
-          : `Right ${box === 1 ? "once" : box === 2 ? "twice" : `${box} times`} · ${LEARNED_BOX - box} more to learn it`;
+          ? "Missed last time"
+          : `Right ${box === 1 ? "once" : box === 2 ? "twice" : `${box} times`} · ${LEARNED_BOX - box} to go`;
   return (
     <p className="fl-boxes">
       <span className="fl-boxes-dots" aria-hidden="true">
@@ -221,7 +230,12 @@ function Boxes({ box }: { box: number | undefined }) {
           <span key={i} className={box !== undefined && i < box ? "is-on" : undefined} />
         ))}
       </span>
-      {text}
+      <span className="fl-boxes-text">{text}</span>
+      {box === undefined || box < LEARNED_BOX ? (
+        <button type="button" className="btn fl-know" onClick={onKnow}>
+          <CheckIcon width={14} height={14} strokeWidth={3} />I know it
+        </button>
+      ) : null}
     </p>
   );
 }
