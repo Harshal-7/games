@@ -1,0 +1,731 @@
+/* Flags. Sky blue on Atlas; everything else is the shared tokens. Laid out like Knight's
+   Tour: one column on phones, the flag on the left on big screens. On phones the flag,
+   the clock and the answer field share the room the keyboard leaves (--fl-room, the
+   visible height, set from visualViewport), so the keyboard never covers the flag. */
+
+.fl {
+  --fl-room: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "intro" "strip" "flag" "under" "panel";
+}
+.fl-intro {
+  grid-area: intro;
+}
+.fl-meta {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-family: var(--num);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* A phone with its keyboard up: the title goes, so the flag can be bigger. */
+.fl.is-tight .game-title {
+  display: none;
+}
+.fl.is-tight .fl-meta {
+  margin-top: 0;
+}
+.fl.is-tight .fl-flag {
+  width: min(100%, max(160px, calc((var(--fl-room) - 335px) * 4 / 3)));
+}
+.fl-num {
+  font-family: var(--num);
+}
+.fl.is-playing .game-title {
+  font-size: 30px;
+}
+
+/* ---------- Start: Play and Learn ---------- */
+
+.fl-start {
+  display: grid;
+  gap: 30px;
+  margin-top: 30px;
+}
+.fl-start .section {
+  display: grid;
+  gap: 14px;
+}
+.fl-start-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.fl-start .seg {
+  display: grid;
+}
+.fl-field-label {
+  margin-bottom: 6px;
+}
+.fl-best {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.fl-best strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+.fl-best svg {
+  flex: none;
+}
+
+/* The Learn sets: a card-like radio each, with how many are learned. */
+.fl-sets {
+  display: grid;
+  gap: 8px;
+}
+.fl-set {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  padding: 10px 14px 12px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--card-line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fl-set[aria-checked="true"] {
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.fl-set-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fl-set-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+.fl-set-count {
+  color: var(--ink-muted);
+  font-size: 13.5px;
+}
+.fl-set-count b {
+  color: var(--ink);
+  font-family: var(--num);
+  font-weight: 500;
+}
+.fl-bar {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--inset);
+  box-shadow: inset 0 0 0 1.5px var(--card-line);
+}
+.fl-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--game);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+/* ---------- The strip: score, streak and Skip (Play), learned so far (Learn) ---------- */
+
+.fl-strip {
+  grid-area: strip;
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 12px 10px 14px;
+}
+.fl-strip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+}
+.fl-score {
+  font-size: 15px;
+  font-weight: 600;
+}
+.fl-score-num {
+  margin-right: 6px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+}
+.fl-strip-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.fl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--inset);
+  font-size: 13px;
+  font-weight: 700;
+}
+.fl-chip b {
+  font-family: var(--num);
+  font-weight: 500;
+}
+.fl-strip .btn {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+/* Play's 20 flags: right in sky, missed in ink, this one outlined. */
+.fl-pips {
+  display: flex;
+  gap: 3px;
+}
+.fl-pips span {
+  flex: 1 1 0;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--inset);
+}
+.fl-pips [data-pip="right"] {
+  background: var(--game);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.fl-pips [data-pip="missed"] {
+  background: var(--ink);
+}
+.fl-pips [data-pip="now"] {
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* ---------- The flag ---------- */
+
+/* A sticker: the flag picture in an ink border with an offset ink shadow. On phones it
+   shrinks to leave room for the clock, the field and the keyboard. */
+.fl-flag-area {
+  grid-area: flag;
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+.fl-flag {
+  display: block;
+  width: min(100%, max(180px, calc((var(--fl-room) - 390px) * 4 / 3)));
+  aspect-ratio: 4 / 3;
+  box-sizing: border-box;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 5px 5px 0 var(--ink);
+  object-fit: cover;
+}
+.fl-flag.is-out {
+  opacity: 0.85;
+}
+.fl.is-reading .fl-flag {
+  width: min(100%, max(220px, calc((var(--fl-room) - 360px) * 4 / 3)));
+}
+
+/* ---------- Under the flag ---------- */
+
+.fl-under {
+  grid-area: under;
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.fl-panel {
+  grid-area: panel;
+  margin-top: 14px;
+}
+
+/* The clock: a bar draining over the flag's seconds, run by a CSS animation started
+   from the deadline, plus the seconds left. */
+.fl-clock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 10px;
+}
+.fl-clock-track {
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+.fl-clock-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--game);
+  transform-origin: left center;
+  animation: fl-drain linear forwards;
+}
+.fl-clock-track span.is-still {
+  animation: none;
+}
+@keyframes fl-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.fl-secs {
+  font-family: var(--num);
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* What just happened: right, wrong, so close, time up. */
+.fl-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.fl-note-sub {
+  color: var(--muted);
+  font-weight: 400;
+}
+.fl-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.fl-mark.is-right {
+  background: var(--game);
+  color: var(--on-game);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.fl-mark.is-wrong {
+  background: var(--card);
+  color: var(--red);
+  box-shadow: 0 0 0 2px var(--red);
+}
+
+/* Learn: this flag's boxes, four dots to learned. */
+.fl-boxes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.fl-boxes-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* "I know it": a small pill at the end of the row. */
+.btn.fl-know {
+  flex: none;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.fl-boxes-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.fl-boxes-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--muted);
+}
+.fl-boxes-dots span.is-on {
+  background: var(--game);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+/* ---------- The answer field ---------- */
+
+.fl-answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.fl-input {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px; /* over 16px, so iPhones don't zoom in on focus */
+  font-weight: 600;
+}
+.fl-input::placeholder {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+.fl-input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--game);
+}
+.fl-input[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--red) 55%, transparent);
+}
+.fl-input:disabled {
+  opacity: 0.7;
+}
+.fl-answer .btn-primary {
+  min-width: 72px;
+  min-height: 54px;
+  border-radius: 14px;
+  font-size: 20px;
+}
+.fl-answer.is-shaking {
+  animation: fl-shake 0.32s ease;
+}
+@keyframes fl-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-7px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+.fl-keys {
+  display: none;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Learn: a wrong country side by side, and flipping ---------- */
+
+.fl-reveal {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.fl-reveal h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.fl-reveal p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.fl-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.fl-pair figure {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+.fl-pair img,
+.fl-mini {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  box-sizing: border-box;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  object-fit: cover;
+}
+.fl-pair figcaption {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.fl-twin {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.fl-flip-name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+}
+.fl-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.fl-two .btn {
+  min-height: 54px;
+  font-size: 16px;
+}
+.fl-hint {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------- Play, the round over ---------- */
+
+.fl-end {
+  display: grid;
+  gap: 26px;
+  margin-top: 16px;
+}
+.fl-result {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+.fl-result-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.fl-result-num {
+  font-family: var(--display);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 0.9;
+}
+.fl-result-head h2 {
+  margin: 0 0 5px;
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.fl-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.fl-new-best {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--game);
+  color: var(--on-game);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.fl-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.fl-stats div {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--inset);
+}
+.fl-stats dt {
+  color: var(--muted);
+  font-family: var(--num);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fl-stats dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+}
+.fl-missed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-missed li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+}
+.fl-missed li + li {
+  border-top: 1px solid var(--line);
+}
+.fl-missed .fl-mini {
+  border-width: 2px;
+  border-radius: 4px;
+}
+.fl-missed-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+.fl-missed-why {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.fl-end-buttons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.fl-end-buttons .btn:not(.btn-primary) {
+  min-height: 56px;
+}
+
+/* ---------- Learn, a set learned ---------- */
+
+.fl-done {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.fl-done .card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+.fl-done-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fl-done-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.fl-done-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--game);
+  color: var(--on-game);
+  box-shadow: 0 0 0 2.5px var(--ink);
+}
+.fl-done p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-answer.is-shaking {
+    animation: none;
+  }
+}
+
+/* ---------- Big screens ---------- */
+
+@media (min-width: 860px) and (min-height: 480px) {
+  /* As WebFlags: the flag on the left (up to 600px wide, never taller than the window),
+     everything else on the right. The start screen keeps one wide column of two cards. */
+  .fl.is-playing,
+  .fl.is-reading {
+    --fl-room: 100dvh;
+    grid-template-columns: var(--frame-board) minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    grid-template-areas:
+      "flag intro"
+      "flag strip"
+      "flag under"
+      "flag panel";
+    align-items: start;
+    column-gap: var(--frame-gap);
+  }
+  .fl.is-playing .game-title,
+  .fl.is-reading .game-title,
+  .fl.is-start .game-title {
+    font-size: 52px;
+    line-height: 1;
+  }
+  .fl-meta {
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .fl-flag-area {
+    margin-top: 12px;
+  }
+  .fl .fl-flag,
+  .fl.is-reading .fl-flag {
+    width: var(--frame-board);
+    border-width: 4px;
+    border-radius: 12px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .fl-strip {
+    margin-top: 20px;
+    padding: 12px 16px 14px 18px;
+  }
+  .fl-under,
+  .fl-panel {
+    margin-top: 20px;
+  }
+  .fl-keys {
+    display: block;
+  }
+  .fl-start {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 40px;
+  }
+}
+
+/* Learn's wrong card has its own Next card button: one main button per screen. */
+.fl.is-reading .fl-answer {
+  grid-template-columns: minmax(0, 1fr);
+}
+.fl.is-reading .fl-answer .btn-primary {
+  display: none;
+}

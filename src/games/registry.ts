@@ -1,6 +1,8 @@
 import type { ComponentType, SVGProps } from "react";
 
 import { FingerPickerMark } from "./finger-picker/ui/mark";
+import { FlagsBadge } from "./flags/ui/badge";
+import { FlagsThumb } from "./flags/ui/thumb";
 import { HighwayBingoThumb } from "./highway-bingo/ui/thumb";
 import { ImposterThumb } from "./imposter/ui/thumb";
 import { KnightsTourBestBadge } from "./knights-tour/ui/best-badge";
@@ -102,5 +104,13 @@ export const GAMES: GameEntry[] = [
     detail: "1 player · 3 boards",
     Thumb: MarbleSolitaireThumb,
     Badge: MarbleSolitaireBestBadge,
+  },
+  {
+    slug: "flags",
+    name: GAME_NAMES.flags,
+    blurb: "See a flag, name the country. Play for speed, or learn them all.",
+    detail: "1 player · 207 flags",
+    Thumb: FlagsThumb,
+    Badge: FlagsBadge,
   },
 ];
