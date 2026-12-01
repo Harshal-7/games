@@ -252,17 +252,19 @@
   background: var(--on-page);
   opacity: 0.7;
 }
-/* Each game's own: a strip of every game's table (felt, lamplight,
-   midnight, sunrise, night drive, stage). */
+/* Each game's own: a strip of every game's table (felt, lamplight, midnight, sunrise,
+   night drive, stage, atlas, chalkboard). */
 .theme-art.is-own {
   background: linear-gradient(
     90deg,
-    #1e4a38 0 16.6%,
-    #ecd0c6 16.6% 33.3%,
-    #172340 33.3% 50%,
-    #f6dcbd 50% 66.6%,
-    #262b4a 66.6% 83.3%,
-    #2a1733 83.3% 100%
+    #1e4a38 0 12.5%,
+    #ecd0c6 12.5% 25%,
+    #172340 25% 37.5%,
+    #f6dcbd 37.5% 50%,
+    #262b4a 50% 62.5%,
+    #2a1733 62.5% 75%,
+    #1a3d55 75% 87.5%,
+    #2b3236 87.5% 100%
   );
 }
 .theme-art.is-own::before {
