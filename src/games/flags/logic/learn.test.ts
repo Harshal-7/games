@@ -64,6 +64,14 @@ describe("Learn", () => {
     expect(isDone(learn, "easy")).toBe(true);
   });
 
+  it("keeps a flag in its box after a hint, and brings it back soon", () => {
+    let learn = reduceLearn(NO_LEARN, { type: "answer", tier: "easy", code: "in", right: true });
+    learn = reduceLearn(learn, { type: "answer", tier: "easy", code: "in", right: true, hinted: true });
+    expect(learn.easy.cards.in).toEqual({ box: 1, due: learn.easy.shown + 3 });
+    learn = reduceLearn(learn, { type: "answer", tier: "easy", code: "in", right: false, hinted: true });
+    expect(learn.easy.cards.in!.box).toBe(0);
+  });
+
   it("brings a miss back 3 cards later", () => {
     let learn = reduceLearn(NO_LEARN, { type: "answer", tier: "easy", code: "in", right: false });
     const after: CountryCode[] = [];

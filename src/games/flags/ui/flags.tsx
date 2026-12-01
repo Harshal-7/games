@@ -34,7 +34,7 @@ export function Flags({ src }: { src: Readonly<Record<CountryCode, string>> }) {
       {round ? (
         <PlayScreen round={round} sound={options.sound} />
       ) : view === "learn" ? (
-        <LearnScreen key={options.learnSet} tier={options.learnSet} flip={options.flip} sound={options.sound} />
+        <LearnScreen key={options.learnSet} tier={options.learnSet} answer={options.answer} way={options.way} sound={options.sound} />
       ) : (
         <StartScreen options={options} />
       )}

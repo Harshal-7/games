@@ -8,6 +8,7 @@ import { formatDuration } from "@/ui/format";
 import { CheckIcon, CloseIcon } from "@/ui/icons";
 
 import { TWINS, type CountryCode } from "../logic/countries";
+import { lookalikesOf } from "../logic/lookalikes";
 import { nameOf } from "../logic/match";
 import {
   currentFlag,
@@ -25,6 +26,7 @@ import { holdKeyboard, takeKeyboard } from "./keyboard";
 import { SET_NAMES } from "./names";
 import { chime, ding, nope, timeUp } from "./sounds";
 import { actRound, recordBest, useBest } from "./stores";
+import { Tip } from "./tip";
 import { TIGHT, useRoom } from "./use-room";
 
 /** A Play round: the flag, the clock and the field, then the end card. */
@@ -111,6 +113,7 @@ export function PlayScreen({ round, sound }: { round: Round; sound: boolean }) {
         <p className="fl-note" role="status">
           <Note round={round} />
         </p>
+        {last ? <Tip code={last.code} /> : null}
         <AnswerField
           answer={code}
           locked={round.phase !== "ask"}
@@ -195,12 +198,15 @@ function Note({ round }: { round: Round }) {
   const feedback = round.feedback;
   if (!feedback) return null;
   if (feedback.kind === "close") return <span>So close, check the spelling.</span>;
+  // Naming a lookalike says so, without giving the answer away.
+  const code = round.flags[round.turns.length];
+  const lookalike = feedback.said !== null && lookalikesOf(code).includes(feedback.said);
   return (
     <>
       <Mark right={false} />
       <span>
         {feedback.said ? `Not ${nameOf(feedback.said)}.` : "No country by that name."}
-        <span className="fl-note-sub"> Keep trying.</span>
+        <span className="fl-note-sub">{lookalike ? " A lookalike: look again." : " Keep trying."}</span>
       </span>
     </>
   );
@@ -270,7 +276,10 @@ function EndScreen({ round }: { round: Round }) {
               {misses.map((code) => (
                 <li key={code}>
                   <FlagImage code={code} className="fl-mini" />
-                  <span className="fl-missed-name">{nameOf(code)}</span>
+                  <span className="fl-missed-text">
+                    <span className="fl-missed-name">{nameOf(code)}</span>
+                    <Tip code={code} inCard />
+                  </span>
                   <span className="fl-missed-why">{why(code)}</span>
                 </li>
               ))}

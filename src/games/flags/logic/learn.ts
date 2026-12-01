@@ -42,8 +42,11 @@ export const MAX_LEARNING = 6;
 export const GAPS: readonly number[] = [3, 3, 8, 20, 50, 50];
 
 export type LearnAction =
-  /** A card answered: typed and judged, or flipped and marked "Knew it" / "Missed it". */
-  | { type: "answer"; tier: Tier; code: CountryCode; right: boolean }
+  /**
+   * A card answered: typed and judged, flipped and marked, or picked from four. Right after
+   * a Hint keeps the flag in its box and brings it back soon, like a miss that costs nothing.
+   */
+  | { type: "answer"; tier: Tier; code: CountryCode; right: boolean; hinted?: boolean }
   /** "I know it": a flag you'll never forget counts as learned at once, no repeats. */
   | { type: "know"; tier: Tier; code: CountryCode }
   /** Start a set over. */
@@ -65,9 +68,10 @@ export function reduceLearn(learn: Learn, action: LearnAction): Learn {
     case "answer": {
       if (!countriesIn(action.tier).some((c) => c.code === action.code)) return learn;
       const before = set.cards[action.code]?.box ?? 0;
-      const box = action.right ? Math.min(before + 1, TOP_BOX) : 0;
+      const box = !action.right ? 0 : action.hinted ? before : Math.min(before + 1, TOP_BOX);
       const shown = set.shown + 1;
-      const cards = { ...set.cards, [action.code]: { box, due: shown + GAPS[box] } };
+      const due = shown + (action.right && action.hinted ? GAPS[0] : GAPS[box]);
+      const cards = { ...set.cards, [action.code]: { box, due } };
       return { ...learn, [action.tier]: { shown, cards, last: action.code } };
     }
   }

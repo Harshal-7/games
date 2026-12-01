@@ -70,8 +70,9 @@ src/
       ui/                 the wooden board and its marbles, the play screen, the cards, the sounds
     flags/
       flags/              the flag pictures (flag-icons, MIT), copied by scripts/copy-flags.mjs
-      logic/              the 207 places in three sets, answer matching, Learn's boxes, Play's
-                          rounds, with tests
+      logic/              the 207 places in three sets, answer matching, lookalike groups, a
+                          tip per flag, Learn's boxes and Choose's questions, Play's rounds,
+                          with tests
       ui/                 start, Play and Learn screens, the answer field, the Home card art
 ```
 
@@ -304,15 +305,27 @@ plays with none.
   close to another place (Niger and Nigeria, Austria and Australia, the Guineas). A tie says
   "So close, check the spelling". An exact name counts as you type it; a typo on Go, shown
   corrected ("you typed Phillipines").
-- **Play** (`logic/play.ts`): 20 different flags from a set (or All), 5, 8 or 12 seconds
+- **Lookalikes** (`logic/lookalikes.ts`): 55 groups of flags people mix up (Indonesia,
+  Monaco, Poland, Singapore; Germany, Belgium; Chad, Romania, Andorra, Moldova…), checked
+  against every flag. In Play, naming a lookalike says "A lookalike: look again" without
+  giving the answer; Choose always puts lookalikes among its four; Tricky is a Play set of
+  only flags that have one.
+- **Tips** (`logic/tips.ts`): one line per flag, what only it has and how to tell it from
+  its lookalikes, describing the picture only. Shown after every answer (Learn, Choose,
+  Play's reveal and missed list) and on Learn's Hint, which shows it first; a right answer
+  after a Hint keeps the flag in its box and brings it back in 3 cards.
+- **Play** (`logic/play.ts`): 20 different flags from a set (Easy, Medium, Hard, All or
+  Tricky), 5, 8 or 12 seconds
   each, every timer a deadline. A wrong guess shakes the field and you keep trying; Skip or
   time up shows the answer for 1.5 s. Best per set: most right, then fastest. The round in
   progress is `games:flags:run:v1`, bests `…:best:v1`.
 - **Learn** (`logic/learn.ts`): Leitner boxes per set. A right answer moves a flag up a box
   and it comes back after more cards (3, 8, 20, 50); a miss sends it to box 0, back in 3
   cards. Learned at box 4. New flags come in in the set's order, at most 6 being learned at
-  once; once a set is learned it keeps going as a review. Typed by default, or Flip and
-  "Knew it" / "Missed it". A wrong country shows both flags side by side. Saved as
+  once; once a set is learned it keeps going as a review. I know it marks a flag learned at
+  once. Answer by Typing, Flipping ("Knew it" / "Missed it") or Choosing (`logic/choose.ts`:
+  pick the country for a flag, the flag for a country, or both mixed; its twin is never
+  among the four). A wrong country shows both flags side by side. Saved as
   `games:flags:learn:v1`; Play and Learn don't affect each other.
 - **Phones**: the answer field never leaves the page between flags, so the keyboard stays up,
   and the tap that starts a round focuses a stand-in field so the keyboard opens at once

@@ -7,10 +7,10 @@ import { formatDuration } from "@/ui/format";
 
 import { TIERS, countriesIn } from "../logic/countries";
 import { learnedCount } from "../logic/learn";
-import type { Options } from "../logic/options";
+import { ANSWER_BY, WAYS, type Options } from "../logic/options";
 import { newRound, PLAY_SETS, ROUND_FLAGS, SECONDS } from "../logic/play";
 import { holdKeyboard } from "./keyboard";
-import { SET_NAMES } from "./names";
+import { ANSWER_NAMES, SET_NAMES, WAY_NAMES } from "./names";
 import { setOptions } from "./options-store";
 import { actRound, setView, useBest, useLearn } from "./stores";
 
@@ -42,13 +42,14 @@ export function StartScreen({ options }: { options: Options }) {
             <span className="field-label fl-field-label" id={`${ids}-set`}>
               Flags
             </span>
-            <div className="seg" role="radiogroup" aria-labelledby={`${ids}-set`}>
+            <div className="seg fl-seg-five" role="radiogroup" aria-labelledby={`${ids}-set`}>
               {PLAY_SETS.map((set) => (
                 <button key={set} type="button" role="radio" aria-checked={set === options.set} onClick={() => setOptions({ set })}>
                   {SET_NAMES[set]}
                 </button>
               ))}
             </div>
+            {options.set === "tricky" ? <p className="fl-seg-note">Only flags that look like another one.</p> : null}
           </div>
           <div>
             <span className="field-label fl-field-label" id={`${ids}-time`}>
@@ -117,29 +118,44 @@ export function StartScreen({ options }: { options: Options }) {
               );
             })}
           </div>
-          <div className="switch-row">
-            <span>
-              <span className="switch-label" id={`${ids}-flip`}>
-                Flip the cards
-              </span>
-              <span className="switch-detail">Flip, then say if you knew it, instead of typing</span>
+          <div>
+            <span className="field-label fl-field-label" id={`${ids}-answer`}>
+              Answer by
             </span>
-            <button
-              type="button"
-              role="switch"
-              className="switch"
-              aria-checked={options.flip}
-              aria-labelledby={`${ids}-flip`}
-              onClick={() => setOptions({ flip: !options.flip })}
-            >
-              <span />
-            </button>
+            <div className="seg" role="radiogroup" aria-labelledby={`${ids}-answer`}>
+              {ANSWER_BY.map((answer) => (
+                <button key={answer} type="button" role="radio" aria-checked={answer === options.answer} onClick={() => setOptions({ answer })}>
+                  {ANSWER_NAMES[answer]}
+                </button>
+              ))}
+            </div>
+            <p className="fl-seg-note">
+              {options.answer === "type"
+                ? "Type the country. Spelling is forgiven."
+                : options.answer === "flip"
+                  ? "Flip the card, then say if you knew it."
+                  : "Pick from four. Lookalikes are always among them."}
+            </p>
           </div>
+          {options.answer === "choose" ? (
+            <div>
+              <span className="field-label fl-field-label" id={`${ids}-way`}>
+                Questions
+              </span>
+              <div className="seg fl-seg-ways" role="radiogroup" aria-labelledby={`${ids}-way`}>
+                {WAYS.map((way) => (
+                  <button key={way} type="button" role="radio" aria-checked={way === options.way} onClick={() => setOptions({ way })}>
+                    {WAY_NAMES[way]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
           <button
             type="button"
             className="btn"
             onClick={() => {
-              if (!options.flip) holdKeyboard();
+              if (options.answer === "type") holdKeyboard();
               setView("learn");
             }}
           >
