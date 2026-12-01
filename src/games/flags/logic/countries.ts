@@ -69,7 +69,7 @@ const MEDIUM = [
   ["ir", "Iran", "Persia"],
   ["om", "Oman"],
   ["ke", "Kenya"],
-  ["vn", "Vietnam", "Viet Nam"],
+  ["vn", "Vietnam"],
   ["ph", "Philippines"],
   ["kp", "North Korea", "DPRK"],
   ["tw", "Taiwan", "Chinese Taipei"],
